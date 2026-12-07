@@ -870,7 +870,7 @@ export type ScoreInput = {
  * @returns Matched keywords (unique, original casing from the list)
  */
 export const matchKeywords = (text: string, keywords: string[] = PROFILE.keywords): string[] =&gt; {
-    const haystack = (text || <span class="branch-1 cbranch-no" title="branch not covered" >''</span>).toLowerCase();
+    const haystack = (text || <span class="branch-1 cbranch-no" title="branch not covered" >'')</span>.toLowerCase();
     return keywords.filter((keyword) =&gt; haystack.includes(keyword.toLowerCase()));
 };
 &nbsp;
@@ -928,10 +928,10 @@ export type GithubIssue = z.infer&lt;typeof githubIssueSchema&gt;;
  */
 export const isDiscussionWorthy = (issue: GithubIssue): boolean =&gt; {
     const labels = (issue?.labels ?? []).map((label) =&gt;
-        (typeof label === 'string' ? label : (label?.name ?? <span class="branch-1 cbranch-no" title="branch not covered" >'')</span>).toLowerCase(),
+        (typeof label === 'string' ? label : (label?.name ?? <span class="branch-1 cbranch-no" title="branch not covered" >''))</span>.toLowerCase(),
     );
     if (labels.some((label) =&gt; JUNK_ISSUE_LABELS.has(label))) return false;
-    const engagement = (issue?.comments ?? <span class="branch-1 cbranch-no" title="branch not covered" >0) + (i</span>ssue?.reactions?.total_count ?? 0);
+    const engagement = (issue?.comments ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span> + (issue?.reactions?.total_count ?? 0);
     return engagement &gt;= MIN_ISSUE_ENGAGEMENT;
 };
 &nbsp;
@@ -1013,7 +1013,7 @@ export const normalize = {
             url: article.url ?? <span class="branch-1 cbranch-no" title="branch not covered" >'',</span>
             source: 'dev.to',
             evidence: `${article.positive_reactions_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0} </span>reactions, ${article.comments_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0} </span>comments`,
-            popularity: (article.positive_reactions_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0) + (a</span>rticle.comments_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0),</span>
+            popularity: (article.positive_reactions_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span> + (article.comments_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span>,
             createdAt: article.published_at,
             tags: (article.tag_list ?? <span class="branch-1 cbranch-no" title="branch not covered" >[])</span>.join(' '),
         })),
@@ -1023,8 +1023,8 @@ export const normalize = {
             url: `https://www.reddit.com${data.permalink ?? <span class="branch-1 cbranch-no" title="branch not covered" >''}`,</span>
             source: `r/${data.subreddit}`,
             evidence: `${data.score ?? <span class="branch-1 cbranch-no" title="branch not covered" >0} </span>upvotes, ${data.num_comments ?? <span class="branch-1 cbranch-no" title="branch not covered" >0} </span>comments`,
-            popularity: (data.score ?? <span class="branch-1 cbranch-no" title="branch not covered" >0) + (d</span>ata.num_comments ?? <span class="branch-1 cbranch-no" title="branch not covered" >0),</span>
-            createdAt: new Date((data.created_utc ?? <span class="branch-1 cbranch-no" title="branch not covered" >0) * 1</span>000).toISOString(),
+            popularity: (data.score ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span> + (data.num_comments ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span>,
+            createdAt: new Date((data.created_utc ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span> * 1000).toISOString(),
             tags: data.subreddit ?? <span class="branch-1 cbranch-no" title="branch not covered" >'',</span>
         })),
     github: (json: unknown): NormalizedItem[] =&gt;
@@ -1044,7 +1044,7 @@ export const normalize = {
         parsePayload(githubIssuesPayloadSchema, 'githubIssues', json)
             .items.filter(isDiscussionWorthy)
             .map((issue) =&gt; {
-                const repo = (issue.repository_url ?? <span class="branch-1 cbranch-no" title="branch not covered" >''</span>).split('/repos/')[1] ?? <span class="branch-1 cbranch-no" title="branch not covered" >'';</span>
+                const repo = (issue.repository_url ?? <span class="branch-1 cbranch-no" title="branch not covered" >'')</span>.split('/repos/')[1] ?? <span class="branch-1 cbranch-no" title="branch not covered" >'';</span>
                 const reactions = issue.reactions?.total_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0;</span>
                 const labels = (issue.labels ?? <span class="branch-1 cbranch-no" title="branch not covered" >[])</span>.map((label) =&gt;
                     typeof label === 'string' ? <span class="branch-0 cbranch-no" title="branch not covered" >label : (l</span>abel?.name ?? <span class="branch-1 cbranch-no" title="branch not covered" >''),</span>
@@ -1054,7 +1054,7 @@ export const normalize = {
                     url: issue.html_url ?? <span class="branch-1 cbranch-no" title="branch not covered" >'',</span>
                     source: 'GitHub issue',
                     evidence: `${issue.comments ?? <span class="branch-1 cbranch-no" title="branch not covered" >0} </span>comments, ${reactions} reactions`,
-                    popularity: (issue.comments ?? <span class="branch-1 cbranch-no" title="branch not covered" >0) + r</span>eactions,
+                    popularity: (issue.comments ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span> + reactions,
                     createdAt: issue.updated_at ?? <span class="branch-1 cbranch-no" title="branch not covered" >issue.created_at,</span>
                     tags: `${repo} ${labels.join(' ')}`.trim(),
                 };
@@ -1171,7 +1171,7 @@ export const buildReport = (
                 <div class='push'></div><!-- for sticky footer -->
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
-                Code coverage automatically generated by Xabier Lameiro on 11/30/2026, 6:21:42 AM
+                Code coverage automatically generated by Xabier Lameiro on 12/7/2026, 6:20:52 AM
         <script src="../../prettify.js"></script>
         <script>
             window.onload = function () {
